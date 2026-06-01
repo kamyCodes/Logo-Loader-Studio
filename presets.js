@@ -890,8 +890,13 @@ window.presetsRegistry = {
       for (let i = 1; i <= 4; i++) {
         const quad = document.createElement('div');
         quad.className = `shatter-quad quad-${i}`;
-        quad.style.maskImage = maskUrl;
-        quad.style.webkitMaskImage = maskUrl;
+        if (svgEl) {
+          quad.style.maskImage = maskUrl;
+          quad.style.webkitMaskImage = maskUrl;
+          quad.style.backgroundColor = 'var(--text-primary)';
+        } else if (imgEl) {
+          quad.style.backgroundImage = `url("${imgEl.src}")`;
+        }
         cont.appendChild(quad);
       }
       logoRenderer.appendChild(cont);
@@ -1002,15 +1007,51 @@ window.presetsRegistry = {
     description: 'High-frequency horizontal scanline glitching',
     requiresSvg: false,
     keyframes: `@keyframes holo-jitter {
-  0%, 100% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0); opacity: 0.95; }
-  10% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(-4px, 1px); opacity: 0.6; }
-  12% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(6px, -1px); opacity: 0.9; }
-  25% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0); opacity: 0.95; }
-  35% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(5px, 2px); opacity: 0.5; }
-  37% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(-5px, -2px); opacity: 0.85; }
-  60% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0); opacity: 0.95; }
-  80% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(-7px, 0); opacity: 0.4; }
-  82% { transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0); opacity: 0.95; }
+  0%, 100% {
+    transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0) skew(0deg);
+    filter: drop-shadow(0 0 0 transparent) brightness(1);
+    opacity: 0.95;
+  }
+  9% {
+    transform: scale(calc(var(--logo-scale) * 1.03)) rotate(calc(var(--logo-rotate) + 1deg)) translate(-6px, 2px) skew(-3deg);
+    filter: drop-shadow(-4px 0 0 #00f0ff) drop-shadow(4px 0 0 #ff0077) brightness(1.2);
+    opacity: 0.8;
+  }
+  11% {
+    transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0) skew(0deg);
+    filter: none;
+    opacity: 0.95;
+  }
+  24% {
+    transform: scale(calc(var(--logo-scale) * 0.97)) rotate(calc(var(--logo-rotate) - 0.5deg)) translate(8px, -1px) skew(5deg);
+    filter: drop-shadow(-2px -2px 0 #00ff88) drop-shadow(3px 1px 0 #ff00ff) brightness(1.4);
+    opacity: 0.6;
+  }
+  26% {
+    transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0) skew(0deg);
+    filter: none;
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0) skew(0deg);
+    filter: none;
+    opacity: 0.95;
+  }
+  78% {
+    transform: scale(calc(var(--logo-scale) * 1.05)) rotate(calc(var(--logo-rotate) + 0.5deg)) translate(-10px, -4px) skew(-8deg);
+    filter: drop-shadow(-6px 0 0 #00ffff) drop-shadow(6px 0 0 #ff00ff) brightness(1.8) contrast(1.5);
+    opacity: 0.4;
+  }
+  80% {
+    transform: scale(calc(var(--logo-scale) * 0.98)) rotate(var(--logo-rotate)) translate(6px, 3px) skew(2deg);
+    filter: drop-shadow(3px -1px 0 #00ffff) drop-shadow(-3px 2px 0 #ff00ff) brightness(1.3);
+    opacity: 0.75;
+  }
+  82% {
+    transform: scale(var(--logo-scale)) rotate(var(--logo-rotate)) translate(0, 0) skew(0deg);
+    filter: none;
+    opacity: 0.95;
+  }
 }`,
     setup: (logoRenderer) => {
       const overlay = document.createElement('div');
