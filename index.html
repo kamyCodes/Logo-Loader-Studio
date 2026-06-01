@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Loading Animation Creator - Premium Black & White Edition</title>
+  <meta name="description" content="Upload your brand logo (SVG/PNG/JPG) and design premium custom loading animations. Export clean CSS, HTML, React, and high-definition WebM loops.">
+  <link rel="stylesheet" href="style.css?v=1.6">
+</head>
+<body data-theme="dark">
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <div class="app-logo">⚡</div>
+        <h1>Logo Loader Studio</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <span id="themeToggleIcon">☀️</span>
+        </button>
+        <button id="resetApp" class="btn btn-secondary" title="Reset all adjustments">Reset All</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Left Panel: Controls -->
+      <aside class="sidebar left-sidebar">
+        <div class="sidebar-header">
+          <span>Logo & Timing</span>
+        </div>
+        <div class="sidebar-content">
+          <!-- Dropzone -->
+          <div class="control-group">
+            <div id="dropzone" class="upload-dropzone">
+              <div class="upload-icon">✦</div>
+              <h3>Upload Brand Logo</h3>
+              <p>Drag SVG, PNG, or JPG here</p>
+              <p style="font-size: 0.7rem; color: var(--text-muted);">or click to browse local files</p>
+              <input type="file" id="fileInput" class="hidden" accept=".svg,.png,.jpg,.jpeg">
+            </div>
+            <div id="fileMeta" class="hidden">
+              <span id="fileName">logo.svg</span>
+              <button id="removeFileBtn" title="Remove logo">✕</button>
+            </div>
+          </div>
+
+          <!-- Raster Processing Options (collapsible block) -->
+          <div id="rasterOptions" class="control-group hidden">
+            <div class="section-title">
+              <span>Raster Processing</span>
+              <span class="badge">Auto</span>
+            </div>
+            
+            <label class="toggle-control">
+              <input type="checkbox" id="toggleBgRemover" checked>
+              <span>Remove background</span>
+            </label>
+
+            <label class="toggle-control">
+              <input type="checkbox" id="toggleVectorizer" checked>
+              <span>Vectorize to SVG</span>
+            </label>
+
+            <div class="control-group" id="toleranceGroup" style="margin-top: 6px;">
+              <div class="control-label">
+                <span>BG Clean Tolerance</span>
+                <span id="valTolerance">30</span>
+              </div>
+              <input type="range" id="inputTolerance" min="5" max="150" step="5" value="30">
+            </div>
+          </div>
+
+          <!-- Timing Controls -->
+          <div class="control-group">
+            <div class="control-label">
+              <span>Duration</span>
+              <span id="valDuration">1.5s</span>
+            </div>
+            <input type="range" id="inputDuration" min="0.5" max="5" step="0.1" value="1.5">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Delay</span>
+              <span id="valDelay">0.0s</span>
+            </div>
+            <input type="range" id="inputDelay" min="0" max="3" step="0.1" value="0">
+          </div>
+
+          <!-- Easing & Cubic-Bezier Graph -->
+          <div class="control-group">
+            <div class="control-label">
+              <span>Easing Function</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="selectEasing">
+                <option value="ease-in-out">Ease-In-Out</option>
+                <option value="linear">Linear</option>
+                <option value="ease-in">Ease-In</option>
+                <option value="ease-out">Ease-Out</option>
+                <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Elastic / Pop</option>
+                <option value="cubic-bezier(0.175, 0.885, 0.32, 1.275)">Playful Bounce</option>
+                <option value="cubic-bezier(0.77, 0, 0.175, 1)">Sharp Snap</option>
+              </select>
+            </div>
+            <!-- Cubic-Bezier Mini Visualizer Card -->
+            <div class="bezier-card" id="bezierCard">
+              <div class="bezier-info">
+                <span id="bezierName">cubic-bezier(0.42, 0, 0.58, 1)</span>
+              </div>
+              <svg id="bezierVisualizer" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid gridlines -->
+                <line x1="0" y1="100" x2="100" y2="0" stroke="var(--border-color)" stroke-dasharray="2 2" />
+                <path id="bezierPath" d="M 0 100 C 42 100, 58 0, 100 0" fill="none" stroke="#ffffff" stroke-width="3" />
+                <!-- Control points handles -->
+                <circle id="bezierP1" cx="42" cy="100" r="3" fill="#ffffff" opacity="0.5" />
+                <circle id="bezierP2" cx="58" cy="0" r="3" fill="#ffffff" opacity="0.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Liquid Horizon Custom Wave Color Picker (Specific settings) -->
+          <div id="liquidControls" class="control-group hidden">
+            <div class="section-title">Liquid Horizon Settings</div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Wave Fluid Color</span>
+              </div>
+              <div class="color-picker-wrapper">
+                <input type="color" id="inputLiquidColor" value="#ffffff">
+                <span id="valLiquidColor" class="mono">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced FX Pane -->
+          <div class="accordion">
+            <div class="accordion-header active" id="fxHeader">
+              <span>✦ Advanced FX</span>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="accordion-content" id="fxContent">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Scale Bounds</span>
+                  <span id="valScale">1.0x</span>
+                </div>
+                <input type="range" id="inputScale" min="0.5" max="2" step="0.05" value="1">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Rotation Offset</span>
+                  <span id="valRotate">0°</span>
+                </div>
+                <input type="range" id="inputRotate" min="-360" max="360" step="5" value="0">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Blur Strength</span>
+                  <span id="valBlur">0px</span>
+                </div>
+                <input type="range" id="inputBlur" min="0" max="20" step="1" value="0">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Outer Glow Accent</span>
+                </div>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="inputGlowColor" value="#ffffff">
+                  <span id="valGlowColor" class="mono">#FFFFFF</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Glow Aura Size</span>
+                  <span id="valGlowStrength">0px</span>
+                </div>
+                <input type="range" id="inputGlowStrength" min="0" max="40" step="2" value="0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Stage Panel: Canvas Workspace -->
+      <section class="center-stage">
+        <div class="preview-container">
+          <!-- Canvas Top Toolbar -->
+          <div class="canvas-toolbar">
+            <div class="toolbar-left">
+              <button id="toggleGrid" class="toolbar-btn active">Grid</button>
+              <button id="toggleChecker" class="toolbar-btn">Checkers</button>
+              <button id="bgLight" class="toolbar-btn">Light</button>
+              <button id="bgDark" class="toolbar-btn active">Dark</button>
+            </div>
+            <div class="toolbar-right">
+              <button id="btnZoomOut" class="toolbar-icon-btn" title="Zoom Out">—</button>
+              <span id="valZoom" class="zoom-display">100%</span>
+              <button id="btnZoomIn" class="toolbar-icon-btn" title="Zoom In">+</button>
+            </div>
+          </div>
+
+          <!-- Viewport Workspace Box -->
+          <div id="canvasViewport" class="canvas-viewport grid-overlay dark-bg">
+            <!-- Ground Shadow beneath logo, animated sync with vertical translate curves -->
+            <div id="logoGroundShadow" class="logo-ground-shadow"></div>
+
+            <!-- Inside this wrapper goes the SVG/raster logo -->
+            <div id="logoRenderer" class="logo-renderer">
+              <!-- Inline Premium Starter SVG Logo -->
+              <svg id="starterLogo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="starterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#27272a" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 15 L85 35 L85 75 L50 95 L15 75 L15 35 Z" fill="none" stroke="url(#starterGrad)" stroke-width="4" stroke-linejoin="round" />
+                <path d="M50 25 L75 40 L75 70 L50 85 L25 70 L25 40 Z" fill="url(#starterGrad)" opacity="0.85" />
+                <circle cx="50" cy="55" r="10" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Timeline Controller (Scrub player bar) inside viewport layout -->
+          <div class="timeline-scrub-bar">
+            <button id="btnPlayPause" class="play-pause-btn" title="Play/Pause animation">
+              <!-- SVG Play Icon default -->
+              <svg id="iconPlay" viewBox="0 0 24 24" class="icon-svg"><path d="M8 5v14l11-7z" fill="#ffffff"/></svg>
+              <!-- SVG Pause Icon hidden -->
+              <svg id="iconPause" viewBox="0 0 24 24" class="icon-svg hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="#ffffff"/></svg>
+            </button>
+            <div class="time-dots-wrapper">
+              <input type="range" id="timelineScrubber" min="0" max="100" step="0.5" value="0">
+            </div>
+            <span id="valTimelineTime" class="time-tracker">0.52s / 1.5s</span>
+          </div>
+        </div>
+
+        <!-- Exporter Code Drawer Panel -->
+        <div class="export-panel">
+          <div class="export-header">
+            <div class="tabs-navigation">
+              <button class="tab-btn active" data-tab="svg">SVG</button>
+              <button class="tab-btn" data-tab="html">HTML</button>
+              <button class="tab-btn" data-tab="react">React</button>
+              <button class="tab-btn" data-tab="webm">WebM Loop</button>
+            </div>
+            
+            <!-- React TS Output Toggle Checkbox -->
+            <div class="tab-options hidden" id="reactOptions">
+              <label class="toggle-control mini">
+                <input type="checkbox" id="toggleTypeScript">
+                <span>TS (.tsx)</span>
+              </label>
+            </div>
+
+            <div class="export-actions">
+              <button id="copyCodeBtn" class="btn btn-secondary">Copy</button>
+              <button id="downloadBtn" class="btn btn-primary">Export</button>
+            </div>
+          </div>
+          <!-- Real-time formatted code -->
+          <pre id="codeOutput" class="code-container custom-scroll">Loading Code...</pre>
+        </div>
+      </section>
+
+      <!-- Right Panel: Presets Grid -->
+      <aside class="sidebar right-sidebar">
+        <!-- Animation Presets Section -->
+        <div class="sidebar-header">
+          <span>Animation Presets</span>
+        </div>
+        
+        <div class="preset-search-container">
+          <input type="text" id="presetSearch" placeholder="Search presets..." autocomplete="off">
+        </div>
+
+        <div class="presets-scrollbox custom-scroll">
+          <div id="presetsGrid" class="preset-grid">
+            
+            <div class="preset-card active" data-preset="pulse">
+              <div class="preset-thumb">❤️</div>
+              <div class="preset-info">
+                <span class="preset-title">Pulse / Breathe</span>
+                <span class="preset-desc">Scale and opacity transition</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="glow">
+              <div class="preset-thumb">✨</div>
+              <div class="preset-info">
+                <span class="preset-title">Neon Breathing</span>
+                <span class="preset-desc">Luminous expanding aura</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="3d-flip">
+              <div class="preset-thumb">🔄</div>
+              <div class="preset-info">
+                <span class="preset-title">3D Dimensional Flip</span>
+                <span class="preset-desc">Spatial perspective axes</span>
+              </div>
+            </div>
+
+            <div class="preset-card" id="presetLineDrawCard" data-preset="line-draw">
+              <div class="preset-thumb">✍️</div>
+              <div class="preset-info">
+                <span class="preset-title">Line Drawing <span class="badge-svg">SVG</span></span>
+                <span class="preset-desc">Draw path outlines</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="elastic-bounce">
+              <div class="preset-thumb">🦘</div>
+              <div class="preset-info">
+                <span class="preset-title">Elastic Bounce</span>
+                <span class="preset-desc">Gravity drop with stretch</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="glitch">
+              <div class="preset-thumb">👾</div>
+              <div class="preset-info">
+                <span class="preset-title">Cyber Glitch <span class="badge-new">New</span></span>
+                <span class="preset-desc">RGB-split displacement</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="liquid">
+              <div class="preset-thumb">🌊</div>
+              <div class="preset-info">
+                <span class="preset-title">Liquid Horizon</span>
+                <span class="preset-desc">Liquid wave rises & fills logo</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="double-eclipse">
+              <div class="preset-thumb">🪐</div>
+              <div class="preset-info">
+                <span class="preset-title">Cosmic Eclipse</span>
+                <span class="preset-desc">Glowing concentric orbit rings</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="seismic-ripple">
+              <div class="preset-thumb">💥</div>
+              <div class="preset-info">
+                <span class="preset-title">Seismic Ripple</span>
+                <span class="preset-desc">Concentric circular delay waves</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="radar-scan">
+              <div class="preset-thumb">📡</div>
+              <div class="preset-info">
+                <span class="preset-title">Radar Scan</span>
+                <span class="preset-desc">Laser sweep line & sweep glow</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="holo-sheen">
+              <div class="preset-thumb">💎</div>
+              <div class="preset-info">
+                <span class="preset-title">Holographic Sheen</span>
+                <span class="preset-desc">Glossy horizontal light sweep</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="ink-reveal">
+              <div class="preset-thumb">🖋️</div>
+              <div class="preset-info">
+                <span class="preset-title">Ink Reveal Mask</span>
+                <span class="preset-desc">Expanding radial clip reveal</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="gravity-settle">
+              <div class="preset-thumb">🪂</div>
+              <div class="preset-info">
+                <span class="preset-title">Gravity Settle</span>
+                <span class="preset-desc">Vertical drop with micro-bounce</span>
+              </div>
+            </div>
+
+            <div class="preset-card" data-preset="pendulum-swing">
+              <div class="preset-thumb">🔔</div>
+              <div class="preset-info">
+                <span class="preset-title">Pendulum Swing</span>
+                <span class="preset-desc">Weighted heavy rotational sway</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="tracer.js?v=1.6"></script>
+  <script src="presets.js?v=1.6"></script>
+  <script src="recorder.js?v=1.6"></script>
+  <script src="exporter.js?v=1.6"></script>
+  <script src="app.js?v=1.6"></script>
+</body>
+</html>
