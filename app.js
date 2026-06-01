@@ -718,6 +718,9 @@ The finished WebM clip will download automatically when the capture processes ar
       newPreset.setup(elements.logoRenderer);
     }
 
+    // Re-apply properties so setup-injected elements (like liquid wave) get styled
+    updateRendererProperties();
+
     triggerAnimationReset();
     updateUIFromState();
     refreshCodeExporter();

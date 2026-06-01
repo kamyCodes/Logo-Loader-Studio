@@ -5,6 +5,107 @@
  */
 
 window.exporter = {
+  // Returns HTML/SVG elements for overlays required by complex animations
+  getOverlayMarkup: (presetId, isImage = false, imgSrc = '') => {
+    switch (presetId) {
+      case 'liquid':
+        return `<div class="liquid-wave-container" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"><div class="liquid-wave"></div></div>`;
+      case 'holo-sheen':
+        return `<div class="holo-sheen-container" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"><div class="holo-sheen"></div></div>`;
+      case 'double-eclipse':
+        return `<div class="eclipse-ring ring-1"></div><div class="eclipse-ring ring-2"></div>`;
+      case 'seismic-ripple':
+        return `<div class="seismic-ring ring-1"></div><div class="seismic-ring ring-2"></div><div class="seismic-ring ring-3"></div>`;
+      case 'radar-scan':
+        return `<div class="radar-sweep-line"></div>`;
+      case 'matrix-rain':
+        return `<div class="matrix-rain-container" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')">
+          <div class="matrix-rain-layer layer-0"></div>
+          <div class="matrix-rain-layer layer-1"></div>
+          <div class="matrix-rain-layer layer-2"></div>
+          <div class="matrix-rain-layer layer-3"></div>
+        </div>`;
+      case 'crossing-orbits':
+        return `<div class="orbit-ring orbit-cross-1"><div class="orbit-dot dot-1"></div></div>
+        <div class="orbit-ring orbit-cross-2"><div class="orbit-dot dot-2"></div></div>`;
+      case 'ripple-cascade':
+        return `<div class="ripple-cascade-ring ring-1"></div>
+        <div class="ripple-cascade-ring ring-2"></div>
+        <div class="ripple-cascade-ring ring-3"></div>
+        <div class="ripple-cascade-ring ring-4"></div>`;
+      case 'aurora-flow':
+        return `<div class="aurora-backdrop-glow"></div>`;
+      case 'kaleidoscope':
+        return `<div class="kaleidoscope-container">
+          <div class="kaleidoscope-item item-0"></div>
+          <div class="kaleidoscope-item item-1"></div>
+          <div class="kaleidoscope-item item-2"></div>
+          <div class="kaleidoscope-item item-3"></div>
+          <div class="kaleidoscope-item item-4"></div>
+          <div class="kaleidoscope-item item-5"></div>
+        </div>`;
+      case 'dna-helix':
+        let nodes = '<div class="dna-helix-container">';
+        for (let i = 0; i < 12; i++) {
+          nodes += `<div class="dna-node strand-1 node-${i}" style="animation-delay: calc(var(--animation-duration) * ${i / 12} * -1)"></div>`;
+          nodes += `<div class="dna-node strand-2 node-${i}" style="animation-delay: calc(var(--animation-duration) * (${i / 12} + 0.5) * -1)"></div>`;
+        }
+        nodes += '</div>';
+        return nodes;
+      case 'solar-flare':
+        return `<div class="solar-flare-corona"></div>`;
+      case 'supernova':
+        return `<div class="supernova-shockwave"></div>`;
+      case 'ghost-echo':
+        let echoes = '<div class="ghost-echo-container">';
+        for (let i = 0; i < 3; i++) {
+          echoes += `<div class="ghost-echo-node echo-${i}" style="background-image: ${isImage ? `url(${imgSrc})` : 'none'}; animation-delay: calc(var(--animation-duration) * ${i / 3} * -1)"></div>`;
+        }
+        echoes += '</div>';
+        return echoes;
+      case 'sonar-pulse':
+        return `<div class="sonar-sweep-disk"></div>
+        <div class="sonar-ping-wave wave-1"></div>
+        <div class="sonar-ping-wave wave-2" style="animation-delay: -1.2s"></div>`;
+      case 'shatter-split':
+        return `<div class="shatter-split-container">
+          <div class="shatter-quad quad-1" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-2" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-3" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-4" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
+        </div>`;
+      case 'matrix-scan':
+        return `<div class="scanline horizontal"></div><div class="scanline vertical"></div>`;
+      case 'tsunami-wave':
+        return `<div class="tsunami-container" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"><div class="tsunami-surge"></div></div>`;
+      case 'hologram-flicker':
+        return `<div class="hologram-scan-overlay"></div>`;
+      case 'particle-assemble':
+        return `<div class="assemble-dot dot-1"></div>
+        <div class="assemble-dot dot-2"></div>
+        <div class="assemble-dot dot-3"></div>
+        <div class="assemble-dot dot-4"></div>`;
+      case 'electric-discharge':
+        return `<div class="discharge-spark spark-1" style="animation-delay: 0s"></div>
+        <div class="discharge-spark spark-2" style="animation-delay: -0.6s"></div>
+        <div class="discharge-spark spark-3" style="animation-delay: -1.2s"></div>`;
+      case 'smoke-rise':
+        let smoke = '<div class="smoke-rise-container">';
+        for (let i = 1; i <= 3; i++) {
+          const delays = [0, -0.9, -1.8];
+          smoke += `<div class="smoke-trail trail-${i}" style="background-image: ${isImage ? `url(${imgSrc})` : 'none'}; animation-delay: calc(var(--animation-duration) * ${delays[i-1] / 2.8} * -1)"></div>`;
+        }
+        smoke += '</div>';
+        return smoke;
+      case 'hyperdrive':
+        return `<div class="hyperdrive-star star-1" style="animation-delay: 0s"></div>
+        <div class="hyperdrive-star star-2" style="animation-delay: -0.8s"></div>
+        <div class="hyperdrive-star star-3" style="animation-delay: -1.6s"></div>`;
+      default:
+        return '';
+    }
+  },
+
   // Registry of animation linkages
   animationNames: {
     'pulse': 'logo-pulse',
@@ -19,7 +120,37 @@ window.exporter = {
     'holo-sheen': 'logo-pulse', // uses standard pulse for backing, sheen handled separately
     'ink-reveal': 'ink-spread',
     'gravity-settle': 'gravity-settle',
-    'pendulum-swing': 'pendulum-swing'
+    'pendulum-swing': 'pendulum-swing',
+    'vortex-spin': 'vortex-spin',
+    'heartbeat-ekg': 'heartbeat-ekg',
+    'neon-flicker': 'neon-flicker',
+    'matrix-rain': 'logo-pulse',
+    'crossing-orbits': 'logo-pulse',
+    'spin-reveal': 'spin-reveal',
+    'jello-wobble': 'jello-wobble',
+    'ripple-cascade': 'logo-pulse',
+    'magnetic-attract': 'magnetic-tremor',
+    'aurora-flow': 'logo-pulse',
+    'kaleidoscope': 'logo-pulse',
+    'dna-helix': 'logo-pulse',
+    'quantum-blur': 'quantum-displace',
+    'solar-flare': 'logo-pulse',
+    'supernova': 'supernova-implode-explode',
+    'ghost-echo': 'logo-pulse',
+    'mechanical-gear': 'mechanical-click',
+    'sonar-pulse': 'logo-pulse',
+    'shatter-split': 'logo-pulse',
+    'matrix-scan': 'logo-pulse',
+    'retro-bounce': 'retro-hop',
+    'tsunami-wave': 'logo-pulse',
+    'hologram-flicker': 'holo-jitter',
+    'particle-assemble': 'logo-reveal',
+    'electric-discharge': 'logo-pulse',
+    'black-hole': 'black-hole-collapse',
+    'folding-cube': 'cube-fold',
+    'smoke-rise': 'logo-pulse',
+    'hyperdrive': 'warp-logo',
+    'compass-spin': 'compass-rotate'
   },
 
   // Compile active layouts
@@ -191,10 +322,12 @@ window.exporter = {
   // 2. Standalone HTML / CSS compilation
   generateHtmlCssExport: (presetId, fileData, settings, cssVars) => {
     const preset = window.presetsRegistry[presetId];
+    const overlayMarkup = window.exporter.getOverlayMarkup(presetId, fileData.type !== 'svg', fileData.content);
     
     const htmlCode = `<!-- Logo Loader Container -->
-<div class="logo-loader-container">
+<div class="logo-loader-container ${preset.className}">
   ${fileData.type === 'svg' ? fileData.content : `<img src="${fileData.content}" alt="Loader Logo" class="loader-logo" />`}
+  ${overlayMarkup}
 </div>`;
 
     const cssCode = `/* Base Layout CSS */
@@ -319,7 +452,7 @@ export const ${componentName}: React.FC<LogoLoaderProps> = ({ className = '', st
   };
 
   return (
-    <div className={\`logo-loader \${className}\`} style={{ ...styles.container, ...style }}>
+    <div className={\`logo-loader \${preset.className} \${className}\`} style={{ ...styles.container, ...style }}>
       <style>{\`
         ${preset.keyframes.trim()}
         
@@ -341,6 +474,7 @@ export const ${componentName}: React.FC<LogoLoaderProps> = ({ className = '', st
       \`}</style>
       
       ${backingMarkup}
+      <div dangerouslySetInnerHTML={{ __html: \`${window.exporter.getOverlayMarkup(presetId, fileData.type !== 'svg', fileData.content).replace(/`/g, '\\`').replace(/\$/g, '\\$')}\` }} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     </div>
   );
 };
@@ -388,7 +522,7 @@ export const ${componentName} = ({ className = '', style = {} }) => {
   };
 
   return (
-    <div className={\`logo-loader \${className}\`} style={{ ...styles.container, ...style }}>
+    <div className={\`logo-loader \${preset.className} \${className}\`} style={{ ...styles.container, ...style }}>
       <style>{\`
         ${preset.keyframes.trim()}
         
@@ -410,6 +544,7 @@ export const ${componentName} = ({ className = '', style = {} }) => {
       \`}</style>
       
       ${backingMarkup}
+      <div dangerouslySetInnerHTML={{ __html: \`${window.exporter.getOverlayMarkup(presetId, fileData.type !== 'svg', fileData.content).replace(/`/g, '\\`').replace(/\$/g, '\\$')}\` }} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     </div>
   );
 };
