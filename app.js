@@ -443,7 +443,7 @@ The finished WebM clip will download automatically when the capture processes ar
     elements.logoRenderer.style.setProperty('--animation-delay', `-${state.timeline.currentTime.toFixed(3)}s`);
     
     // Sync sequential layer delay variables if layers are staggered using clean DOM selector
-    const layersNodes = elements.logoRenderer.querySelectorAll('path, rect, circle, polygon, ellipse, line, polyline');
+    const layersNodes = elements.logoRenderer.querySelectorAll('*');
     layersNodes.forEach(node => {
       const delayStyle = node.style.getPropertyValue('--layer-delay') || '0';
       const layerDelay = parseFloat(delayStyle);
@@ -463,7 +463,7 @@ The finished WebM clip will download automatically when the capture processes ar
     elements.logoRenderer.style.setProperty('--animation-play-state', 'running');
     elements.logoRenderer.style.setProperty('--animation-delay', `${state.settings.delay}s`);
     
-    const layersNodes = elements.logoRenderer.querySelectorAll('path, rect, circle, polygon, ellipse, line, polyline');
+    const layersNodes = elements.logoRenderer.querySelectorAll('*');
     layersNodes.forEach(node => {
       node.style.setProperty('--animation-play-state', 'running');
       node.style.removeProperty('--animation-delay');
@@ -481,7 +481,7 @@ The finished WebM clip will download automatically when the capture processes ar
     if (!state.timeline.isPlaying) {
       elements.logoRenderer.style.setProperty('--animation-delay', `-${state.timeline.currentTime.toFixed(3)}s`);
       
-      const layersNodes = elements.logoRenderer.querySelectorAll('path, rect, circle, polygon, ellipse, line, polyline');
+      const layersNodes = elements.logoRenderer.querySelectorAll('*');
       layersNodes.forEach(node => {
         const delayStyle = node.style.getPropertyValue('--layer-delay') || '0';
         const layerDelay = parseFloat(delayStyle);
