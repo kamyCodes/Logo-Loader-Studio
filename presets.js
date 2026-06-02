@@ -890,13 +890,7 @@ window.presetsRegistry = {
       for (let i = 1; i <= 4; i++) {
         const quad = document.createElement('div');
         quad.className = `shatter-quad quad-${i}`;
-        if (svgEl) {
-          quad.style.maskImage = maskUrl;
-          quad.style.webkitMaskImage = maskUrl;
-          quad.style.backgroundColor = 'var(--text-primary)';
-        } else if (imgEl) {
-          quad.style.backgroundImage = `url("${imgEl.src}")`;
-        }
+        quad.style.backgroundImage = maskUrl;
         cont.appendChild(quad);
       }
       logoRenderer.appendChild(cont);
@@ -1123,9 +1117,11 @@ window.presetsRegistry = {
   100% { transform: scale(2) rotate(30deg); opacity: 0; }
 }`,
     setup: (logoRenderer) => {
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= 6; i++) {
         const spark = document.createElement('div');
         spark.className = `discharge-spark spark-${i}`;
+        spark.style.transform = `translate(-50%, -50%) rotate(${i * 60}deg)`;
+        spark.style.animationDelay = `calc(var(--animation-duration) * ${i / 6} * -1)`;
         logoRenderer.appendChild(spark);
       }
     },

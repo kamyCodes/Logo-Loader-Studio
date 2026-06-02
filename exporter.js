@@ -69,10 +69,10 @@ window.exporter = {
         <div class="sonar-ping-wave wave-2" style="animation-delay: -1.2s"></div>`;
       case 'shatter-split':
         return `<div class="shatter-split-container">
-          <div class="shatter-quad quad-1" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
-          <div class="shatter-quad quad-2" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
-          <div class="shatter-quad quad-3" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
-          <div class="shatter-quad quad-4" style="mask-image: url('${isImage ? imgSrc : '...'}'); -webkit-mask-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-1" style="background-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-2" style="background-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-3" style="background-image: url('${isImage ? imgSrc : '...'}')"></div>
+          <div class="shatter-quad quad-4" style="background-image: url('${isImage ? imgSrc : '...'}')"></div>
         </div>`;
       case 'matrix-scan':
         return `<div class="scanline horizontal"></div><div class="scanline vertical"></div>`;
@@ -86,9 +86,11 @@ window.exporter = {
         <div class="assemble-dot dot-3"></div>
         <div class="assemble-dot dot-4"></div>`;
       case 'electric-discharge':
-        return `<div class="discharge-spark spark-1" style="animation-delay: 0s"></div>
-        <div class="discharge-spark spark-2" style="animation-delay: -0.6s"></div>
-        <div class="discharge-spark spark-3" style="animation-delay: -1.2s"></div>`;
+        let sparks = '';
+        for (let i = 1; i <= 6; i++) {
+          sparks += `<div class="discharge-spark spark-${i}" style="transform: translate(-50%, -50%) rotate(${i * 60}deg); animation-delay: calc(var(--animation-duration) * ${i / 6} * -1)"></div>\n        `;
+        }
+        return sparks.trim();
       case 'smoke-rise':
         let smoke = '<div class="smoke-rise-container">';
         for (let i = 1; i <= 3; i++) {
